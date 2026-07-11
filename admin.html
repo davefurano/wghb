@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>WGHB Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+  <section id="loginView" class="login-view">
+    <div class="login-card">
+      <img src="logo.png" alt="WGHB" class="login-logo">
+      <p class="kicker">Private Administration</p>
+      <h1>Band Management</h1>
+      <p>Authorized access for Brian Furano and approved WGHB reviewers.</p>
+      <form id="loginForm">
+        <label>Email<input id="loginEmail" type="email" autocomplete="email" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button type="submit">Sign In</button>
+        <p id="loginStatus" class="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <div id="adminApp" class="admin-app" hidden>
+    <aside class="sidebar">
+      <a class="sidebar-brand" href="/"><span>WGHB</span><small>Admin</small></a>
+      <nav id="sidebarNav">
+        <button class="nav-item active" data-status="all">Dashboard</button>
+        <button class="nav-item" data-status="new">New Auditions</button>
+        <button class="nav-item" data-status="reviewed">Reviewed</button>
+        <button class="nav-item" data-status="shortlist">Shortlist</button>
+        <button class="nav-item" data-status="callback">Callbacks</button>
+        <button class="nav-item" data-status="finalist">Finalists</button>
+        <button class="nav-item" data-status="selected">Selected</button>
+        <button class="nav-item" data-status="declined">Declined</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="/" target="_blank">View Public Site</a>
+        <button id="signOutButton">Sign Out</button>
+      </div>
+    </aside>
+
+    <main class="admin-main">
+      <header class="admin-header">
+        <div><p class="kicker">Producer & Band Manager</p><h1 id="pageTitle">Audition Dashboard</h1></div>
+        <div class="admin-user"><strong id="adminName">Brian Furano</strong><span id="adminEmail"></span></div>
+      </header>
+
+      <section class="metrics" id="metrics"></section>
+
+      <section class="toolbar">
+        <input id="searchInput" type="search" placeholder="Search name, role, location or email">
+        <select id="sortSelect"><option value="newest">Newest first</option><option value="oldest">Oldest first</option><option value="rating">Highest rating</option></select>
+      </section>
+
+      <section id="auditionList" class="audition-list"></section>
+    </main>
+  </div>
+
+  <dialog id="auditionDialog">
+    <form method="dialog" class="dialog-shell">
+      <button class="dialog-close" value="cancel" aria-label="Close">×</button>
+      <div id="auditionDetail"></div>
+    </form>
+  </dialog>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
