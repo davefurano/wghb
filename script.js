@@ -15,8 +15,41 @@ document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
 const form = document.getElementById('auditionForm');
 const status = document.getElementById('formStatus');
+
 form.addEventListener('submit', (event) => {
   event.preventDefault();
-  status.textContent = 'Thank you. Your audition information is ready to be connected to the website database or email service.';
-  form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const data = new FormData(form);
+  const value = name => String(data.get(name) || '').trim();
+  const applicant = `${value('firstName')} ${value('lastName')}`.trim();
+  const subject = `WGHB Audition — ${applicant || 'New Applicant'} — ${value('role') || 'Artist'}`;
+  const body = [
+    'WORLD’S GREATEST HOUSE BAND — ONLINE AUDITION',
+    '',
+    `Name: ${applicant}`,
+    `Email: ${value('email')}`,
+    `Phone: ${value('phone')}`,
+    `Location: ${value('location')}`,
+    `Primary Role: ${value('role')}`,
+    '',
+    'BIO / BACKGROUND',
+    value('bio'),
+    '',
+    'PERFORMANCE & SOCIAL LINKS',
+    `Featured Audition Video: ${value('auditionVideo')}`,
+    `YouTube: ${value('youtube')}`,
+    `Instagram: ${value('instagram')}`,
+    `TikTok: ${value('tiktok')}`,
+    `Facebook: ${value('facebook')}`,
+    `Spotify / SoundCloud: ${value('musicLink')}`,
+    `Website: ${value('website')}`,
+    `Additional Link: ${value('additionalLink')}`,
+    '',
+    'ADDITIONAL NOTES',
+    value('notes'),
+    '',
+    'Submitted through worldsgreatesthouseband.com'
+  ].join('\n');
+
+  status.textContent = 'Your email program is opening. Please press Send to complete your audition.';
+  window.location.href = `mailto:brian@wghband.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
